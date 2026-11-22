@@ -10,6 +10,12 @@ Requirements: Python 3 and a C99 compiler, default `cc`. Set `CC` to choose anot
 
 The script extracts the actual `Keypad_GetKey()` definition from `alpha code.txt`, compiles it with `-std=c99 -Wall -Wextra -Werror`, and supplies simulated GPIO and HAL delay functions. It does not copy a separately maintained implementation of the keypad routine. Compilation outputs are temporary.
 
+## Continuous integration
+
+The [keypad characterization workflow](../.github/workflows/keypad-characterization.yml) runs this same command on Ubuntu 24.04 for pull requests and pushes to `main` that change `alpha code.txt`, `tests/`, or the workflow itself. It records the Python and C compiler versions, uses read-only repository permissions, and has a five-minute job timeout.
+
+A green run confirms the current blocking behavior under the four host scenarios below. It is not a firmware or hardware acceptance check.
+
 ## Cases
 
 | Input | Expected current behavior |

@@ -30,6 +30,16 @@ The [project report](docs/MESP%20Report.pdf) describes the complete model: keypa
 
 The diagram represents the reported prototype, rather than a verified wiring schematic.
 
+## Interactive IoT simulator
+
+Explore SANG without connecting physical hardware or configuring ThingSpeak.
+
+[![Simulator source](https://img.shields.io/badge/INTERACTIVE-IOT%20SIMULATOR-087F8C?style=for-the-badge)](docs/index.html)
+
+The standalone [browser simulator](docs/index.html) includes adjustable temperature, humidity and gas readings, automatic PWM fan logic, timed access demonstrations, motion-based lighting, a synthetic temperature chart and an event log. It does not send commands to real devices or use cloud credentials.
+
+To run now, download `docs/index.html` and open it in a browser. To publish it, configure GitHub Pages under repository Settings → Pages → Deploy from a branch → main → /docs. The expected URL after successful deployment is `https://garvkishoregupta.github.io/SANG/`.
+
 ## IoT dashboard & cloud integration
 
 <img src="assets/iot-architecture.svg" alt="IoT telemetry pipeline from STM32 through Bluetooth and Java to ThingSpeak and the web dashboard" width="100%">

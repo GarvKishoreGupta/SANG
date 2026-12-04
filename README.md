@@ -96,6 +96,12 @@ The website directory now provides the PC bridge, Java server and dashboard for 
 
 </div>
 
+## Experimental firmware v2
+
+[Explore the v2 firmware](firmware/v2/) — a separate STM32 HAL derivative with USART2 telemetry (PA2 TX, 9600 baud), portable fan-control and telemetry encoding modules, and host-side boundary tests. The original source snapshots remain unchanged.
+
+[Source checks](https://github.com/GarvKishoreGupta/SANG/actions/workflows/checks.yml) compile the Java backend and exercise portable C logic. They do not build the complete STM32 firmware or validate hardware. See the [v2 setup and reliability roadmap](firmware/v2/README.md).
+
 ## Source files
 
 | File | Scope |

@@ -1,12 +1,9 @@
-# Original TXT archives duplicate native C sources
+# Native source languages
+*.c linguist-language=C linguist-detectable=true linguist-generated=false linguist-vendored=false linguist-documentation=false
+*.h linguist-language=C linguist-detectable=true linguist-generated=false linguist-vendored=false linguist-documentation=false
+*.java linguist-language=Java linguist-detectable=true linguist-generated=false linguist-vendored=false linguist-documentation=false
+*.ps1 linguist-language=PowerShell linguist-detectable=true
+# Archived duplicate sources and generated output
 /*.txt linguist-detectable=false
-# Compiled Java output is generated
 website/out/** linguist-generated=true
-
-# Explicit native firmware classification
-firmware/**/*.c linguist-language=C linguist-detectable=true
-firmware/**/*.h linguist-language=C linguist-detectable=true
-website/**/*.java linguist-language=Java linguist-detectable=true
-website/**/*.ps1 linguist-language=PowerShell linguist-detectable=true
-# Pages copy duplicates original dashboard styling
 docs/index.html linguist-generated=true

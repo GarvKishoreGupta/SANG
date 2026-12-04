@@ -7,23 +7,49 @@
 ![IoT](https://img.shields.io/badge/IoT-Smart%20Home-087F8C?style=for-the-badge)
 ![HAL](https://img.shields.io/badge/Firmware-STM32%20HAL-334155?style=for-the-badge)
 
-**One microcontroller. Multiple intelligent home subsystems.**
+**IoT-based smart home automation | Embedded sensing · Bluetooth telemetry · Cloud analytics**
 
-[Project demo](videos/MESP%20video.mp4) · [Technical report](docs/MESP%20Report.pdf) · [Build notes](docs/integrated-build-notes.md) · [Source files](#source-files)
+![Java](https://img.shields.io/badge/Backend-Java-ED8B00?style=for-the-badge)
+![ThingSpeak](https://img.shields.io/badge/Cloud-ThingSpeak-087F8C?style=for-the-badge)
+![Bluetooth](https://img.shields.io/badge/Connectivity-HC--05-2463EB?style=for-the-badge&logo=bluetooth)
+![HTML](https://img.shields.io/badge/Dashboard-HTML%20%2F%20JS-E34F26?style=for-the-badge&logo=html5)
+
+[Project demo](videos/MESP%20video.mp4) · [Technical report](docs/MESP%20Report.pdf) · [Build notes](docs/integrated-build-notes.md) · [Source files](#source-files) · [IoT dashboard](#iot-dashboard--cloud-integration)
 
 </div>
 
 ## Overview
 
-Smart-home automation prototype built around the STM32F411CEU6 (Black Pill), with STM32 HAL C source snapshots for access control, OLED displays, and environmental monitoring.
+IoT-based smart-home automation and monitoring prototype built around the STM32F411CEU6 (Black Pill), with STM32 HAL C source snapshots for access control, OLED displays, and environmental monitoring.
 
-The [project report](docs/MESP%20Report.pdf) describes the complete model: keypad door access, RFID garage access, temperature/humidity-based ventilation, MQ-2 alerts, PIR/LDR lighting, and HC-05 telemetry through a PC bridge, Java server, dashboard, and ThingSpeak. The bridge, server, and dashboard sources are not included in this repository.
+The [project report](docs/MESP%20Report.pdf) describes the complete model: keypad door access, RFID garage access, temperature/humidity-based ventilation, MQ-2 alerts, PIR/LDR lighting, and HC-05 telemetry through a PC bridge, Java server, dashboard, and ThingSpeak. The [website component](website/) now includes the Java server, PowerShell serial bridge and browser dashboard. The published integrated firmware snapshot still requires UART telemetry integration to connect these layers.
 
 ## System architecture
 
 <img src="assets/system-architecture.svg" alt="STM32 connected to access, sensing, lighting, actuation and telemetry subsystems" width="100%">
 
 The diagram represents the reported prototype, rather than a verified wiring schematic.
+
+## IoT dashboard & cloud integration
+
+<img src="assets/iot-architecture.svg" alt="IoT telemetry pipeline from STM32 through Bluetooth and Java to ThingSpeak and the web dashboard" width="100%">
+
+The software stack receives Bluetooth serial telemetry through a Windows PC, validates incoming records, exposes live readings through HTTP/JSON, and uploads snapshots to ThingSpeak approximately every 20 seconds. The dashboard supports light and dark themes and displays current readings and historical analytics.
+
+| Layer | Implementation |
+| --- | --- |
+| Edge device | STM32F411CEU6 and sensors |
+| Wireless link | HC-05 Bluetooth Classic serial |
+| Gateway | [PowerShell serial bridge](website/bridge/hc05-bridge.ps1) |
+| Backend | [Java HTTP server](website/src/SmartHomeServer.java) |
+| Cloud | ThingSpeak private channel |
+| Frontend | [HTML/CSS/JavaScript dashboard](website/web/index.html) |
+
+**Eight telemetry fields:** temperature, humidity, day/night, main door, garage door, smoke, fan and password-attempt result (not the password).
+
+**Run locally:** JDK 17+, Windows Bluetooth serial COM port, and a configured ThingSpeak channel. See the [website setup guide](website/README.md). The dashboard is served at `http://localhost:8080`; no public deployment is claimed. Use private environment variables for credentials and rotate any keys previously published.
+
+Website component contributed by Nyasha.
 
 ## Explore the subsystems
 
@@ -49,7 +75,7 @@ The diagram represents the reported prototype, rather than a verified wiring sch
 
 For configuration and wiring details, see the [integrated build notes](docs/integrated-build-notes.md).
 
-The report additionally describes an HC-05 Bluetooth → PC bridge → Java server → dashboard / ThingSpeak telemetry path. UART telemetry is not implemented in the available integrated snapshot.
+The website directory now provides the PC bridge, Java server and dashboard for the HC-05 / ThingSpeak telemetry path. UART telemetry is not implemented in the available integrated snapshot.
 
 ## Project showcase
 
@@ -83,7 +109,7 @@ The report's integrated-system results are the authors' reported observations; t
 
 ## Build and validation
 
-These snapshots require the matching STM32 project, HAL/device support files, startup code, linker configuration, and correct board wiring. A complete reproducible IDE project is not included here. No build, simulation, or hardware test was performed during this documentation and file update.
+These snapshots require the matching STM32 project, HAL/device support files, startup code, linker configuration, and correct board wiring. A complete reproducible IDE project is not included here. No build, simulation, website execution, cloud connectivity or end-to-end hardware test was performed during this documentation update.
 
 Pin assignments and configuration values must be taken from the particular source being used. The integrated application and standalone examples may use different settings. Sensor thresholds and servo endpoints need validation for the connected hardware.
 

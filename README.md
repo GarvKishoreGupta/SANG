@@ -1,8 +1,50 @@
-# SANG
+<div align="center">
+
+<img src="assets/sang-banner.svg" alt="SANG animated smart home banner" width="100%">
+
+![STM32](https://img.shields.io/badge/STM32-F411CEU6-03234B?style=for-the-badge&logo=stmicroelectronics)
+![Embedded C](https://img.shields.io/badge/Embedded-C-A8B9CC?style=for-the-badge&logo=c)
+![IoT](https://img.shields.io/badge/IoT-Smart%20Home-087F8C?style=for-the-badge)
+![HAL](https://img.shields.io/badge/Firmware-STM32%20HAL-334155?style=for-the-badge)
+
+**One microcontroller. Multiple intelligent home subsystems.**
+
+[Project demo](videos/MESP%20video.mp4) · [Technical report](docs/MESP%20Report.pdf) · [Build notes](docs/integrated-build-notes.md) · [Source files](#source-files)
+
+</div>
+
+## Overview
 
 Smart-home automation prototype built around the STM32F411CEU6 (Black Pill), with STM32 HAL C source snapshots for access control, OLED displays, and environmental monitoring.
 
 The [project report](docs/MESP%20Report.pdf) describes the complete model: keypad door access, RFID garage access, temperature/humidity-based ventilation, MQ-2 alerts, PIR/LDR lighting, and HC-05 telemetry through a PC bridge, Java server, dashboard, and ThingSpeak. The bridge, server, and dashboard sources are not included in this repository.
+
+## System architecture
+
+<img src="assets/system-architecture.svg" alt="STM32 connected to access, sensing, lighting, actuation and telemetry subsystems" width="100%">
+
+The diagram represents the reported prototype, rather than a verified wiring schematic.
+
+## Explore the subsystems
+
+| Subsystem | Hardware | Function |
+| :--- | :--- | :--- |
+| 🔐 Door access | Keypad, SG90 | Password-based entry |
+| 🚗 Garage access | RC522 RFID, servo | RFID-controlled access |
+| 🌡️ Climate control | DHT22, PWM fan | Temperature and humidity monitoring, fan control |
+| 🚨 Gas alerts | MQ-2, buzzer | Analog gas sensing and local alerts |
+| 💡 Smart lighting | PIR, LDR | Motion and ambient-light sensing (reported) |
+| 📡 Connectivity | HC-05 | Bluetooth telemetry (reported) |
+| 🖥️ Local interface | OLED | Sensor readings and status feedback |
+
+## Project showcase
+
+<div align="center">
+
+[![Watch demo](https://img.shields.io/badge/WATCH-PROJECT%20DEMO-087F8C?style=for-the-badge&logo=youtube)](videos/MESP%20video.mp4)
+[![Read report](https://img.shields.io/badge/READ-TECHNICAL%20REPORT-334155?style=for-the-badge)](docs/MESP%20Report.pdf)
+
+</div>
 
 ## Source files
 

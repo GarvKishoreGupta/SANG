@@ -37,6 +37,20 @@ The diagram represents the reported prototype, rather than a verified wiring sch
 | 📡 Connectivity | HC-05 | Bluetooth telemetry (reported) |
 | 🖥️ Local interface | OLED | Sensor readings and status feedback |
 
+## Subsystems in motion
+
+<img src="assets/subsystem-motion.svg" alt="Animated conceptual signal flows for access, climate, gas and lighting" width="100%">
+
+*Illustrative firmware behavior, not recorded hardware footage.*
+
+## Hardware interfaces and peripheral mapping
+
+<img src="assets/pin-map.svg" alt="Integrated firmware STM32 pin assignments and communication protocols" width="100%">
+
+For configuration and wiring details, see the [integrated build notes](docs/integrated-build-notes.md).
+
+The report additionally describes an HC-05 Bluetooth → PC bridge → Java server → dashboard / ThingSpeak telemetry path. UART telemetry is not implemented in the available integrated snapshot.
+
 ## Project showcase
 
 <div align="center">

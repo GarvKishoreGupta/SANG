@@ -19,15 +19,17 @@ Create one **private** channel with these eight fields, in exactly this order:
 
 Find the **Channel ID**, **Write API Key**, and **Read API Key** on the channel's API Keys tab. Do not publish either key or the actual door password. Field 8 records the result of checking the password on the STM32, never the password itself.
 
+**Security:** Rotate any previously published ThingSpeak API keys and replace any previously shared ingest token. Removing credentials from this file does not remove them from Git history. Use the same newly generated local token in both terminals; never commit real credentials.
+
 ## 2. Start Java (PowerShell on Windows)
 
 Install JDK 17 or newer. Open PowerShell in this folder and run:
 
 ```powershell
-$env:THINGSPEAK_CHANNEL_ID = '3553673'
-$env:THINGSPEAK_WRITE_KEY = '0OXCPYDMRXIN399V'
-$env:THINGSPEAK_READ_KEY = 'EGM60TR9N95E39BV'
-$env:INGEST_TOKEN = 'my-smart-home-token-12345'
+$env:THINGSPEAK_CHANNEL_ID = 'your-channel-id'
+$env:THINGSPEAK_WRITE_KEY = 'your-write-api-key'
+$env:THINGSPEAK_READ_KEY = 'your-read-api-key'
+$env:INGEST_TOKEN = 'choose-a-long-random-local-token'
 javac --add-modules jdk.httpserver -d out src/SmartHomeServer.java
 java --add-modules jdk.httpserver -cp out SmartHomeServer
 ```

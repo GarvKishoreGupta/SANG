@@ -87,6 +87,12 @@ These snapshots require the matching STM32 project, HAL/device support files, st
 
 Pin assignments and configuration values must be taken from the particular source being used. The integrated application and standalone examples may use different settings. Sensor thresholds and servo endpoints need validation for the connected hardware.
 
+## Contributors
+
+<a href="https://github.com/AshwiniKodethur"><img src="https://github.com/AshwiniKodethur.png?size=160" width="85" alt="Ashwini Kodethur"></a>
+
+**[Ashwini Kodethur](https://github.com/AshwiniKodethur)** — Project contributor
+
 ## Repository history
 
 The earlier `ash.txt`, `gar.txt`, `nya.txt`, and four `week2_*.png` files were removed from the current tree at the owner's request. They remain available in Git history.

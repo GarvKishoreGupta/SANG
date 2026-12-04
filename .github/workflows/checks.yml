@@ -1,0 +1,15 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: javac --add-modules jdk.httpserver -d /tmp/sang-java website/src/SmartHomeServer.java
+      - run: cc -std=c11 -Wall -Wextra -Werror firmware/v2/sang_logic.c firmware/v2/tests/test_logic.c -o /tmp/sang-test && /tmp/sang-test

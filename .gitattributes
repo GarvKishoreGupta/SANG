@@ -1,0 +1,4 @@
+# Original TXT archives duplicate native C sources
+/*.txt linguist-detectable=false
+# Compiled Java output is generated
+website/out/** linguist-generated=true

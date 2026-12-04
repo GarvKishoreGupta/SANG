@@ -104,6 +104,8 @@ The website directory now provides the PC bridge, Java server and dashboard for 
 
 ## Source files
 
+The [native C source directory](firmware/original/) contains the five original application snapshots with `.c` extensions for editor support and accurate GitHub language detection. The root TXT archives are retained for reference; compile only one application at a time.
+
 | File | Scope |
 | --- | --- |
 | [alpha code.txt](alpha%20code.txt) | Integrated application containing keypad/password access, RFID, servo control, MQ-2 sensing, DHT22 sensing, fan control, and OLED output. |

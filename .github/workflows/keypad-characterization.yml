@@ -1,0 +1,32 @@
+name: Keypad timing characterization
+
+on:
+  pull_request:
+    paths:
+      - 'alpha code.txt'
+      - 'tests/**'
+      - '.github/workflows/keypad-characterization.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'alpha code.txt'
+      - 'tests/**'
+      - '.github/workflows/keypad-characterization.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  characterize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Show host tool versions
+        run: |
+          python3 --version
+          cc --version
+      - name: Characterize the existing keypad routine
+        run: python3 tests/test_keypad_timing.py
